@@ -1,0 +1,50 @@
+.btn {
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 10px 0 rgba($color-primary, 0.5);
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    background-color: rgba($color-black, 0.08);
+    color: rgba($color-black, 0.4);
+    border: 1px solid rgba($color-black, 0.15);
+    cursor: default;
+    box-shadow: none;
+    transform: none;
+  }
+}
+.btn-primary {
+  background-color: $color-primary;
+  color: $color-white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary {
+  background-color: $color-secondary;
+  color: $color-white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-tertiary {
+  background-color: transparent;
+  color: $color-black;
+  border: 1px solid $color-black;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}

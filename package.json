@@ -1,0 +1,23 @@
+{
+  "name": "interactions",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "sass src/scss/main.scss dist/css/main.css --style=expanded",
+    "watch:css": "sass --watch src/scss/main.scss:dist/css/main.css",
+    "copy:html": "mkdir -p dist && cp src/index.html dist/index.html",
+    "copy:js": "mkdir -p dist/js && cp -r src/js/. dist/js/",
+    "copy:images": "mkdir -p dist/images && cp -r src/images/. dist/images/",
+    "copy": "npm run copy:html && npm run copy:js && npm run copy:images",
+    "watch:assets": "chokidar \"src/index.html\" \"src/js/**/*\" \"src/images/**/*\" -c \"npm run copy\"",
+    "serve": "browser-sync start --server dist --files \"dist/**/*\" --no-notify",
+    "build": "npm run build:css && npm run copy",
+    "dev": "npm run build && concurrently \"npm run watch:css\" \"npm run watch:assets\" \"npm run serve\""
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4",
+    "chokidar-cli": "^3.0.0",
+    "concurrently": "^10.0.5",
+    "sass": "^1.77.0"
+  }
+}

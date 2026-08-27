@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactions</title>
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Micro-interactions</h1>
+    </header>
+
+    <main class="lab">
+      <!-- Buttons -->
+      <section class="card">
+        <h2>Buttons</h2>
+        <button type="button" class="btn btn-primary">Primary</button>
+        <button type="button" class="btn btn-secondary">Secondary</button>
+        <button type="button" class="btn btn-tertiary">Tertiary</button>
+      </section>
+
+      <!-- Toggle -->
+      <section class="card">
+        <h2>Toggle</h2>
+        <label>
+          <input type="checkbox" class="checkbox" />
+          Notifications
+        </label>
+        <label class="toggle">
+          <input type="checkbox" class="toggle__input" />
+          <span class="toggle__track" aria-hidden="true"></span>
+          Dark mode
+        </label>
+      </section>
+
+      <!-- Like / Save / Share -->
+      <section class="card">
+        <h2>Like / Save / Share</h2>
+        <div class="actions">
+          <label class="action action--like">
+            <input type="checkbox" class="action__input" />
+            <span class="action__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M2 21h4V9H2v12Zm20.77-9.09c.39-.39.6-.9.6-1.41 0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 2 8.59 7.59C8.22 7.95 8 8.45 8 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73 0-.55-.22-1.05-.6-1.41Z"
+                />
+              </svg>
+            </span>
+            Like
+          </label>
+
+          <label class="action action--save">
+            <input type="checkbox" class="action__input" />
+            <span class="action__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2Z"
+                />
+              </svg>
+            </span>
+            Save
+          </label>
+
+          <button type="button" class="action action--share">
+            <span class="action__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92Z"
+                />
+              </svg>
+            </span>
+            Share
+          </button>
+        </div>
+      </section>
+
+      <!-- Input -->
+      <section class="card">
+        <h2>Input</h2>
+        <form class="form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              aria-describedby="email-error"
+            />
+            <p id="email-error" class="field__error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              minlength="8"
+              autocomplete="current-password"
+              aria-describedby="password-error"
+            />
+            <p id="password-error" class="field__error" role="alert" hidden></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Submit</button>
+          <p class="form__status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+      <!-- Hover card -->
+      <section class="card">
+        <h2>Hover card</h2>
+        <article class="hover-card" tabindex="0">
+          <h3>Title</h3>
+          <p>Hover over this card to see the hover effect.</p>
+        </article>
+      </section>
+
+      <!-- Tooltip -->
+      <section class="card">
+        <h2>Tooltip</h2>
+        <button
+          type="button"
+          class="btn btn-secondary has-tooltip"
+          data-tooltip="Delete"
+        >
+          Delete
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary has-tooltip"
+          data-tooltip="Add"
+        >
+          Add
+        </button>
+        <span class="has-tooltip" data-tooltip="Disabled">
+          <button type="button" class="btn btn-tertiary" disabled>Next</button>
+        </span>
+      </section>
+
+      <!-- Accordion -->
+      <section class="card">
+        <h2>Accordion</h2>
+        <div class="accordion">
+          <details class="accordion__item">
+            <summary>Getting started</summary>
+            <p>Create an account and confirm your email to begin.</p>
+          </details>
+          <details class="accordion__item">
+            <summary>Account settings</summary>
+            <p>Update your profile, password, and notification preferences.</p>
+          </details>
+          <details class="accordion__item">
+            <summary>Billing</summary>
+            <p>View invoices and manage your payment method.</p>
+          </details>
+          <details class="accordion__item">
+            <summary>Privacy</summary>
+            <p>Control who can see your activity and how data is used.</p>
+          </details>
+          <details class="accordion__item">
+            <summary>Support</summary>
+            <p>Reach the team via chat or email if something looks off.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Loading -->
+      <section class="card">
+        <h2>Loading</h2>
+        <button type="button" class="btn btn-primary loader" aria-busy="false">
+          <span class="loader__label">Load now</span>
+          <span class="loader__spinner" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <!-- Toast -->
+      <section class="card">
+        <h2>Toast</h2>
+        <div class="toast-trigger">
+          <button type="button" class="btn btn-secondary toast-btn">
+            Show toast
+          </button>
+          <div class="toast" role="status" aria-live="polite" hidden>
+            <p class="toast__message">
+              Button clicked! This is a toast message.
+            </p>
+            <button type="button" class="toast__close" aria-label="Close">
+              ×
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Bar -->
+      <section class="card">
+        <h2>Progress Bar</h2>
+        <div class="progress-bar">
+          <div class="progress-bar-fill"></div>
+        </div>
+        <div class="modal-triggers">
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-modal="read-modal"
+          >
+            Read article
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-open-modal="form-modal"
+          >
+            Open form
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      class="modal modal--read"
+      id="read-modal"
+      aria-labelledby="read-modal-title"
+    >
+      <div
+        class="modal__progress"
+        role="progressbar"
+        aria-label="Reading progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <span class="modal__progress-fill"></span>
+      </div>
+
+      <div class="modal__header">
+        <h2 id="read-modal-title">Reading</h2>
+        <button type="button" class="modal__close" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal__body">
+        <p>
+          Micro-interactions are the small moments that sit between a tap and a
+          result. A button that lifts, a toggle that slides, a field that
+          confirms the value is valid — each one tells the person using it that
+          the interface heard them.
+        </p>
+        <p>
+          Progress is one of the most useful of those moments. When content is
+          taller than the space it lives in, a thin bar at the top can show how
+          far there is still to go. It does not need numbers. The filled length
+          is enough to make the remaining scroll feel measurable.
+        </p>
+        <p>
+          Keep the chrome quiet so the text stays readable. The bar stays put at
+          the top of the modal while the paragraphs move underneath. Closing the
+          dialog should feel as easy as opening it: a clear control, Escape, or
+          a click on the dimmed page behind it.
+        </p>
+        <p>
+          These details add up. A modal that is a quarter of the viewport, with
+          copy that must be scrolled, is a good place to practice that
+          restraint. Finish the last paragraph and the bar should meet the end
+          of its track.
+        </p>
+        <p>
+          Micro-interactions are the small moments that sit between a tap and a
+          result. A button that lifts, a toggle that slides, a field that
+          confirms the value is valid — each one tells the person using it that
+          the interface heard them.
+        </p>
+        <p>
+          Progress is one of the most useful of those moments. When content is
+          taller than the space it lives in, a thin bar at the top can show how
+          far there is still to go. It does not need numbers. The filled length
+          is enough to make the remaining scroll feel measurable.
+        </p>
+        <p>
+          Keep the chrome quiet so the text stays readable. The bar stays put at
+          the top of the modal while the paragraphs move underneath. Closing the
+          dialog should feel as easy as opening it: a clear control, Escape, or
+          a click on the dimmed page behind it.
+        </p>
+        <p>
+          These details add up. A modal that is a quarter of the viewport, with
+          copy that must be scrolled, is a good place to practice that
+          restraint. Finish the last paragraph and the bar should meet the end
+          of its track.
+        </p>
+      </div>
+    </dialog>
+
+    <dialog
+      class="modal modal--form"
+      id="form-modal"
+      aria-labelledby="form-modal-title"
+    >
+      <div class="modal__header">
+        <h2 id="form-modal-title">Save details</h2>
+        <button type="button" class="modal__close" aria-label="Close">×</button>
+      </div>
+
+      <form class="form modal__form" novalidate>
+        <div class="field">
+          <label for="modal-name">Name</label>
+          <input
+            id="modal-name"
+            name="name"
+            type="text"
+            required
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="field">
+          <label for="modal-number">Number</label>
+          <input
+            id="modal-number"
+            name="number"
+            type="tel"
+            required
+            autocomplete="tel"
+          />
+        </div>
+
+        <div class="field">
+          <label for="modal-email">Email</label>
+          <input
+            id="modal-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="field">
+          <label for="modal-password">Password</label>
+          <input
+            id="modal-password"
+            name="password"
+            type="password"
+            required
+            autocomplete="new-password"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary modal__save" disabled>
+          <span class="modal__save-label">Save</span>
+          <svg class="modal__ring" viewBox="0 0 32 32" aria-hidden="true">
+            <circle class="modal__ring-track" cx="16" cy="16" r="12"></circle>
+            <circle class="modal__ring-fill" cx="16" cy="16" r="12"></circle>
+          </svg>
+        </button>
+      </form>
+    </dialog>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

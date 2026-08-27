@@ -1,0 +1,116 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.action {
+  --action-color: #{$color-secondary};
+  --action-bg: transparent;
+  --action-bg-hover: #{rgba($color-secondary, 0.12)};
+  --action-color-active: #{$color-secondary};
+  --action-bg-active: #{rgba($color-secondary, 0.15)};
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--action-bg);
+  color: var(--action-color);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+
+  &:hover {
+    background: var(--action-bg-hover);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &:has(.action__input:checked) {
+    color: var(--action-color-active);
+    background: var(--action-bg-active);
+  }
+}
+
+.action--like {
+  --action-color-active: blue;
+  --action-bg-active: #{rgba(blue, 0.12)};
+}
+
+.action--save {
+  --action-color-active: green;
+  --action-bg-active: #{rgba(green, 0.08)};
+}
+
+.action--share {
+  --action-color: #{$color-primary};
+  --action-bg: #{rgba($color-black, 0.06)};
+  --action-bg-hover: #{rgba($color-black, 0.1)};
+}
+
+.action__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.action__icon {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+}
+
+.action__input:checked + .action__icon {
+  animation: like-pop 0.35s ease;
+}
+
+.action__input:focus-visible + .action__icon {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.action--share:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+.action--share:hover .action__icon,
+.action--share:active .action__icon {
+  animation: share-nudge 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action,
+  .action__icon {
+    transition: none;
+    animation: none;
+  }
+
+  .action:hover {
+    transform: none;
+  }
+}
