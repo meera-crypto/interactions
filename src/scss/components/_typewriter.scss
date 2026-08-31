@@ -1,0 +1,45 @@
+.typewriter-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.typewriter {
+  display: inline-block;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-right: 2px solid currentColor;
+  animation: typewriter-caret 0.7s step-end infinite;
+
+  &.is-typing {
+    width: 0;
+    animation:
+      typewriter-type 2.4s steps(var(--chars), end) forwards,
+      typewriter-caret 0.7s step-end infinite;
+  }
+}
+
+@keyframes typewriter-type {
+  to {
+    width: calc(var(--chars) * 1ch);
+  }
+}
+
+@keyframes typewriter-caret {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter {
+    width: auto;
+    border-right: none;
+    animation: none;
+  }
+}

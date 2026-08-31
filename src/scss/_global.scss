@@ -31,14 +31,26 @@ select {
 
 .site-header,
 .lab {
-  max-width: 1300px;
+  max-width: $layout-max;
   margin: 0 auto;
   padding: 1.5rem;
 }
 
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  h1 {
+    margin: 0;
+  }
+}
+
 .lab {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax($card-min, 1fr));
   gap: 1rem;
 }
 

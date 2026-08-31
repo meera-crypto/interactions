@@ -189,3 +189,73 @@ if (formModal) {
 
   updateSaveState();
 }
+
+const typewriter = document.querySelector(".typewriter");
+const typewriterReplay = document.querySelector(".typewriter__replay");
+
+if (typewriter) {
+  function playTypewriter() {
+    typewriter.classList.remove("is-typing");
+    typewriter.offsetWidth;
+    typewriter.classList.add("is-typing");
+  }
+
+  typewriterReplay?.addEventListener("click", playTypewriter);
+  playTypewriter();
+}
+
+const layoutToggle = document.getElementById("layout-toggle");
+const lab = document.querySelector(".lab");
+const prev = document.querySelector(".slider-nav--prev");
+const next = document.querySelector(".slider-nav--next");
+const dotsWrap = document.querySelector(".slider-dots");
+const cards = [...(lab?.querySelectorAll(".card") ?? [])];
+
+if (layoutToggle && lab && prev && next && dotsWrap && cards.length) {
+  let index = 0;
+
+  cards.forEach((_, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+    dot.addEventListener("click", () => goTo(i));
+    dotsWrap.append(dot);
+  });
+
+  function goTo(i) {
+    index = (i + cards.length) % cards.length;
+    lab.style.setProperty("--slide", String(index));
+    dotsWrap.querySelectorAll("button").forEach((dot, n) => {
+      const active = n === index;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-current", active ? "true" : "false");
+    });
+  }
+
+  function setSlider(on) {
+    document.body.classList.toggle("is-slider", on);
+    prev.hidden = !on;
+    next.hidden = !on;
+    dotsWrap.hidden = !on;
+    if (on) goTo(index);
+  }
+
+  layoutToggle.addEventListener("change", () => {
+    setSlider(layoutToggle.checked);
+  });
+
+  prev.addEventListener("click", () => goTo(index - 1));
+  next.addEventListener("click", () => goTo(index + 1));
+
+  document.addEventListener("keydown", (event) => {
+    if (!layoutToggle.checked) return;
+    if (document.querySelector("dialog[open]")) return;
+    if (event.target.closest("input, textarea, select, [contenteditable]")) {
+      return;
+    }
+    if (event.key === "ArrowLeft") goTo(index - 1);
+    if (event.key === "ArrowRight") goTo(index + 1);
+  });
+
+  goTo(0);
+}
